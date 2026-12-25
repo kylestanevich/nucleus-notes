@@ -672,3 +672,183 @@ Kyle asked to table the remaining design questions for a later chat. `OPEN-05h1`
 `OPEN-05g` was marked closed because `OPEN-05g1` through `OPEN-05g3` are closed. `OPEN-05h2` was written for the still-open lost-device revoke question.
 
 Next discussion: `OPEN-05h1` how the first username and password are created. After that, `OPEN-05h2` lost-device revoke.
+
+## 2026-12-25 — OPEN-05h1 closed
+
+Kyle accepted decision 1 of the complete-design review, with changes:
+
+- The owner creates their own username and password on the server when the server is commissioned.
+- The owner can create other users.
+- Everyone gets their own notes. This is not a shared team notebook.
+- Users can change their password remotely from a settings page on a phone or laptop.
+
+Locked as `D-106` through `D-109`. Multi-user separate notes replaces the earlier single-owner reading. `OPEN-05h1` closed. `OPEN-05h2` stays open. No application code.
+
+Next discussion: `OPEN-05h2` lost-device revoke.
+
+## 2026-12-25 — OPEN-05h2 closed
+
+Kyle approved decision 2 of the complete-design review, with these locked rules:
+
+- Settings lists signed-in devices and can revoke one. After revoke, that device must log in again and no longer holds delete markers open.
+- Changing the password signs out every other device. Those devices must log in again.
+- Last write wins by the time of the change, not the sync time. A later change replaces an earlier change to the same item, including a delete versus an edit: the later of the two wins, and a later edit can bring a deleted note back.
+- If a password change happens while a device is offline, edits that device made before the password change still sync under last write wins. Edits that device made after the password change are discarded permanently. The server keeps no record of those post-password-change edits. The device can make changes again only after it logs in and completes a full sync.
+
+Locked as `D-110` through `D-113`. `D-021`, `D-028`, `D-091`, and `D-100` were updated to match. `OPEN-05h2`, `OPEN-05h`, and `OPEN-05` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: review remaining complete-design Proposals. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05i closed
+
+Kyle approved decision 3 of the complete-design review, with a change:
+
+- Each bullet link gets its own dashed line from the Topic to that Day.
+- One Topic and one Day can have several dashed lines.
+- Selecting one of those lines selects only that bullet link, and split moves only that link.
+- This replaces `D-080`'s one Day-to-Topic line that stood in for every bullet link from that Day.
+
+Locked as `D-114`. `D-080`, `D-083`, and `D-084` were updated to match. `OPEN-05i` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: Topic-to-Topic links on a Topic page. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05j closed
+
+Kyle approved decision 4 of the complete-design review as operating rules:
+
+- A Topic's notes are bullets, the same way a Day's notes are bullets.
+- A Topic needs at least one link. Removing the last link removes the Topic.
+- A Topic can link to another Topic or to a bullet.
+- A split makes a new Topic by moving at least one link off the old Topic, but not every link. The moved links leave the old Topic and belong to the new one.
+- Creating a Topic, splitting, merging, adding a link, and removing a link all work from the page view and from the graph view.
+
+Locked as `D-115` through `D-119`. `D-074`, `D-079`, and `D-082` were updated so a Topic page lists linked Topics and can split by selecting linked bullets, linked Topics, or both. `OPEN-05j` closed. Remaining complete-design Proposals stay unlocked, including title on create. No application code.
+
+Next discussion: title on create. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05k closed
+
+Kyle approved decision 5 of the complete-design review:
+
+- A new Topic is saved only after it has a title.
+- A blank Topic means it starts with empty notes, not an empty title.
+- Cancel before entering a title creates nothing.
+- Split uses the same title rule.
+
+Locked as `D-120`. `D-011`, `D-082`, and `D-097` were updated to match. `OPEN-05k` closed. Remaining complete-design Proposals stay unlocked, including the `D-099` collision test. No application code.
+
+Next discussion: `D-099` collision test. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05l closed
+
+Kyle approved decision 6 of the complete-design review:
+
+- Two offline Topic changes collide only when they touch the same link, when one removes a Topic the other still needs, or when both change the same Topic's title or notes.
+- Sharing a Topic is not enough.
+- If they collide, the later change wins and the earlier one is dropped.
+- If they do not collide, both stay, earlier first then later.
+- Time means when the change was made, not when the device synced.
+- Example: merge into Engine and split of different Engine links can both stay.
+
+Locked as an update to `D-099`. `OPEN-05l` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with undo after sync. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05m closed
+
+Kyle approved decision 7 of the complete-design review:
+
+- Undo still works for the current app session, even if the change already reached the server.
+- Undo writes a new change with a new time: restore deleted notes or revert the edit.
+- Other devices receive that restore.
+- Closing or reloading the app ends undo, and after that a delete is permanent.
+
+Locked as `D-121`. `D-035` and `D-037` were updated to match. `OPEN-05m` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with home-LAN HTTPS. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05n closed
+
+Kyle approved decision 8 of the complete-design review:
+
+- The installed app needs a secure connection to keep notes offline.
+- On the Windows development PC, localhost is enough for same-machine use, and HTTPS is preferred.
+- A phone on the home network needs HTTPS.
+- The server serves HTTPS on the home network and on WireGuard, using the same hostname.
+- At home that name points at the local server.
+- Away from home, WireGuard comes first, then the same address.
+- Public ports stay closed.
+- WireGuard is not required at home or for local development.
+
+Locked as `D-122`. `OPEN-05n` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with offline midnight Day. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05o closed
+
+Kyle approved decision 9 of the complete-design review:
+
+- A Day always follows the server's time.
+- If the user is traveling, a Day is still the server's day, not the timezone the user is currently in.
+- Offline past midnight uses the server timezone.
+- Notes already written are not moved later.
+
+Locked as `D-123`. `D-010` was updated to match. `OPEN-05o` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with merge duplicate links. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05p closed
+
+Kyle approved decision 10 of the complete-design review:
+
+- A split moves links only.
+- The original Topic keeps its own notes.
+- The new Topic starts with empty notes.
+
+Locked as `D-124`. `D-082` and `D-093` were updated to match. `OPEN-05p` closed. Remaining complete-design Proposals stay unlocked. No application code.
+
+Kyle also noted that merge keeps one copy of a duplicate link, and asked that obvious items be logged for bulk review. That merge-duplicate-link item is recorded as an obvious item awaiting bulk review. It is not a locked decision.
+
+Next discussion: remaining complete-design Proposals. Merge keeping one copy of a duplicate link awaits bulk review. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05q closed
+
+Kyle approved decision 11 of the complete-design review and said it was already discussed, so it is treated as obvious:
+
+- After first login on a new device, download all text notes, large files that are recent under `D-049` / `D-051` and fit the large-file size budget, and small files that fit the small-file size budget regardless of age.
+- Small files are not bound by the large-file day window.
+- Older large files download when the user opens them.
+- This is the later `D-055` / `D-059` reading over the older `D-057` sentence.
+
+Logged as an obvious item. Locked as `D-125`. `D-057` was updated to match. `OPEN-05q` closed. The `D-057` contradiction is closed. Remaining complete-design Proposals stay unlocked. Merge keeping one copy of a duplicate link stays an obvious item awaiting bulk review, not a locked decision. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with Day reconcile, clock-offset formula, timestamp ties, and cycle re-anchor. Merge keeping one copy of a duplicate link awaits bulk review. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05r closed
+
+Kyle answered the same-date Day question:
+
+- If two offline devices create the same Day and add notes, the Day is kept and the bullets are merged.
+- Earlier bullets are higher on the page. Later bullets are lower on the page.
+- Order is by when the bullets were written: earlier higher, later lower.
+- Keep one Day for that date.
+
+This replaces the Proposal that appended the discarded Day's bullets after the kept Day's bullets. Locked as `D-126`. `D-010` was updated to match. `OPEN-05r` closed. Remaining complete-design Proposals stay unlocked, including clock-offset formula, timestamp ties, and cycle re-anchor. Merge keeping one copy of a duplicate link stays an obvious item awaiting bulk review, not a locked decision. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with clock-offset formula, timestamp ties, and cycle re-anchor. Merge keeping one copy of a duplicate link awaits bulk review. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — OPEN-05s closed
+
+Kyle approved the clock math:
+
+- Use the NTP four-timestamp offset on Nucleus sync.
+- Each sync measures the difference between the device clock and the Nucleus server clock.
+- Store the last successful offset.
+- Offline edits are stamped as device time plus that offset, so a later change still wins if the device clock is off.
+- Do not use NTP, SNTP, PTP, HTTP Date, or browser/OS clocks as-is.
+- A browser app cannot run NTP or set the device clock.
+- Remaining limit: clock drift during a long offline stretch.
+
+Locked as `D-127`. `D-092` was updated to match. `OPEN-05s` closed. Remaining complete-design Proposals stay unlocked, including timestamp ties and cycle re-anchor. Merge keeping one copy of a duplicate link stays an obvious item awaiting bulk review, not a locked decision. No application code.
+
+Next discussion: remaining complete-design Proposals, starting with timestamp ties and cycle re-anchor. Merge keeping one copy of a duplicate link awaits bulk review. Application code still waits until Kyle says the current design footing is enough.

@@ -2,9 +2,7 @@
 
 Discuss these one at a time. Proposals are written here so they are not lost between chats.
 
-Current discussion: **OPEN-05h1 First username and password**
-
-Discussion was paused on 2026-12-25 before Kyle answered `OPEN-05h1`. Resume there. After that, ask `OPEN-05h2` lost-device revoke.
+Current discussion: **none**. `OPEN-05h2`, `OPEN-05i`, `OPEN-05j`, `OPEN-05k`, `OPEN-05l`, `OPEN-05m`, `OPEN-05n`, `OPEN-05o`, `OPEN-05p`, `OPEN-05q`, `OPEN-05r`, and `OPEN-05s` are closed. Remaining complete-design Proposals are not locked. Merge keeping one copy of a duplicate link is an obvious item awaiting bulk review, not a locked decision. The new-device download reading was logged as obvious and locked in `D-125`. Same-date Day reconcile is locked in `D-126`. The NTP four-timestamp clock offset is locked in `D-127`. Timestamp ties and cycle re-anchor stay unlocked.
 
 ---
 
@@ -101,7 +99,7 @@ The original spec mixed `is_archived` and `deleted_at`. Those user-facing option
 ### OPEN-02a1 Deleted notes and offline sync
 
 **Status:** Closed  
-**Decision:** Offline devices must sync when they come back online. Delete stays deleted across devices, using a hidden internal marker if needed. See `D-027` and `D-028`.
+**Decision:** Offline devices must sync when they come back online. A hidden internal marker carries the delete. See `D-027` and `D-028`. Delete versus a later edit is last write wins by change time (`D-112`).
 
 ### OPEN-02a2 Deleting a bullet that has sub-bullets
 
@@ -126,7 +124,7 @@ The original spec mixed `is_archived` and `deleted_at`. Those user-facing option
 ### OPEN-02a5 Undo after delete
 
 **Status:** Closed  
-**Decision:** Ctrl-Z style undo for the current session, including delete, with a reasonable cap of about 100 steps and redo. No trash view. See `D-037`.
+**Decision:** Ctrl-Z style undo for the current session, including delete, with a reasonable cap of about 100 steps and redo. No trash view. See `D-037`. Undo still works for the current app session even if the change already reached the server (`D-121`).
 
 ### OPEN-02a6 Attachments on a deleted bullet
 
@@ -219,7 +217,7 @@ These are not answered by `D-047` through `D-050`:
 - **OPEN-02e2** Closed. A file counts as viewed only when opened closely. See `D-052`.
 - **OPEN-02e3** Closed. Show a thumbnail when stored; otherwise a placeholder. Opening a thumbnail offline without the full file also shows a placeholder. A per-device file-storage limit can drop old thumbnails. See `D-053` through `D-055`.
 - **OPEN-02e3a** Closed. Adjustable limit, starting default 1 GB, revisit after usage. See `D-056`.
-- **OPEN-02e4** Closed. New device downloads text, recent large files, and thumbnails that fit the limits. See `D-057`.
+- **OPEN-02e4** Closed. After first login on a new device, download all text notes, large files that are recent under `D-049` / `D-051` and fit the large-file size budget, and small files that fit the small-file size budget regardless of age. Small files are not bound by the large-file day window. Older large files download when the user opens them. See `D-057` and `D-125`.
 - **OPEN-02e4a** Closed. 1 GB large-file budget plus 200 MB small-file/thumbnail budget. See `D-058`.
 - **OPEN-02e4b** Closed. Thumbnails and originals under 1 MB are small. See `D-059`.
 - **OPEN-02e5** Closed. Warn and ask to raise limits or adjust days; if still needed, drop oldest unpinned files so the app keeps working. See `D-060`.
@@ -303,7 +301,7 @@ This question is about what the map is for and whether positions should be remem
 ### OPEN-03d1 Selected graph lines during split
 
 **Status:** Closed  
-**Decision:** Split creates a new blank Topic linked to the bullets or Topics at the other end of the selected lines. The user must at least title the new Topic. Day-Topic graph lines stand in for bullet-Topic links to avoid clutter. See `D-080` through `D-082`.
+**Decision:** Split creates a new blank Topic linked to the bullets or Topics at the other end of the selected lines. The user must at least title the new Topic. See `D-080` through `D-082`. Day-Topic graph lines later changed: each bullet link gets its own dashed line from the Topic to that Day (`D-114`).
 
 ### OPEN-03d2 Dashed vs solid graph lines
 
@@ -340,7 +338,7 @@ This question is about what the map is for and whether positions should be remem
 ## OPEN-04 Offline edit conflicts
 
 **Status:** Closed  
-**Decision:** Last write wins. The later edit stays. The earlier edit disappears. Edits are compared in server-common time, using a clock offset measured at setup and refreshed on every sync. See `D-091` and `D-092`. Delete still stays deleted (`D-028`).
+**Decision:** Last write wins. The later edit stays. The earlier edit disappears. Edits are compared in server-common time, using a clock offset measured at setup and refreshed on every sync. See `D-091` and `D-092`. Last write wins uses the time of the change, including a delete versus an edit (`D-112`).
 
 **Why it matters:** Two devices can edit the same bullet while offline. The system needs a rule that does not silently lose writing.
 
@@ -443,7 +441,7 @@ Example: the phone clock is 10 minutes fast. The laptop edits a bullet at 3:00. 
 
 #### Notes for downselection
 
-Delete still stays deleted (`D-028`), even if a later edit arrives after the delete.
+Last write wins uses the time of the change. A later edit can bring a deleted note back (`D-112`).
 
 Kyle proposed Proposal D. The more mechanical form of that same idea is Proposal E: measure the offset at setup and again on every later sync.
 
@@ -453,7 +451,8 @@ Kyle proposed Proposal D. The more mechanical form of that same idea is Proposal
 
 ## OPEN-05 Remaining design gaps found in the 2026-12-25 audit
 
-**Status:** Open  
+**Status:** Closed  
+**Decision:** The audit questions listed here are closed. Lost-device revoke, password-change sign-out, last write wins by change time including delete versus edit, and offline edits around a password change are locked in `D-110` through `D-113`. Per-bullet-link Day-to-Topic dashed lines are locked in `D-114`. Topic-page Topic links, Topic notes as bullets, and create, split, merge, link, and unlink from both the page view and the graph view are locked in `D-115` through `D-119`. Title on create and split is locked in `D-120`. The Topic-action collision test is locked in `D-099`. Session undo after a change has already reached the server is locked in `D-121`. Home-LAN HTTPS is locked in `D-122`. Offline midnight Day, including travel, is locked in `D-010` and `D-123`. Split moving links only, with the original Topic keeping its own notes and the new Topic starting with empty notes, is locked in `D-124`. New-device download following the later `D-055` / `D-059` reading over the older `D-057` sentence is locked in `D-057` and `D-125`. Same-date Day reconcile, keeping one Day and merging bullets with earlier bullets higher and later bullets lower, is locked in `D-126`. The NTP four-timestamp clock offset on Nucleus sync is locked in `D-092` and `D-127`. Remaining complete-design Proposals are not locked. Merge keeping one copy of a duplicate link is an obvious item awaiting bulk review, not a locked decision. The new-device download reading was logged as obvious and locked. Timestamp ties and cycle re-anchor stay unlocked.
 **Why it matters:** `OPEN-01` through `OPEN-04` are closed, but a review of `docs/working/` against the original baseline found product and schema questions that were never asked. These should be closed, or explicitly deferred, before treating design as finished.
 
 Discuss these one at a time.
@@ -591,7 +590,7 @@ These are not text, place, or checkbox changes. They are whole Topic actions. A 
 ### OPEN-05d1 Last write wins for Topic actions
 
 **Status:** Closed  
-**Decision:** If two offline Topic actions touch different links, both can survive. If they touch the same Topic or the same links, the later action wins. See `D-099`.  
+**Decision:** If two offline Topic actions touch different links, both can survive. If they touch the same Topic or the same links, the later action wins. See `D-099`. Later replaced: two offline Topic changes collide only when they touch the same link, when one removes a Topic the other still needs, or when both change the same Topic's title or notes. Sharing a Topic is not enough (`D-099`).  
 Bullet conflicts now use whole-bullet last write wins (`D-098`). Topic actions still need a rule.
 
 Example: both devices are offline.
@@ -611,7 +610,7 @@ Example: both devices are offline.
 
 **How it works for the user:** Sync tries to keep both actions by applying the earlier one first, then the later one. If the later action can no longer run, it is dropped.
 
-**Decision:** Keep both Topic actions when they do not collide. See `D-099`.
+**Decision:** Keep both Topic actions when they do not collide. See `D-099`. The later collision test is `OPEN-05l`.
 
 ### OPEN-05e Hidden delete markers and long-offline devices
 
@@ -754,12 +753,14 @@ A Topic has its own notes, and `D-074` says the bottom of a Topic page lists lin
 
 ### OPEN-05h Account setup and lost devices
 
-**Status:** Open  
-Login is locked, including remembered devices and manual logout. Still open: how the first username and password are created on a new server, and whether a lost signed-in device can be revoked without that device.
+**Status:** Closed  
+**Decision:** First username and password, owner-created users, separate notes per user, and remote password change are locked in `D-106` through `D-109`. Settings can revoke a signed-in device. Changing the password signs out every other device. See `D-110` and `D-111`.  
+Login is locked, including remembered devices. Sign-out happens by manual logout, by revoke, or by a password change on another device (`D-021`, `D-110`, `D-111`).
 
 ### OPEN-05h1 First username and password
 
-**Status:** Open  
+**Status:** Closed  
+**Decision:** The owner creates their own username and password on the server when the server is commissioned. The owner can create other users. Everyone gets their own notes. This is not a shared team notebook. Users can change their password remotely from a settings page on a phone or laptop. See `D-106` through `D-109`. This replaces the earlier single-owner reading.  
 `D-020` requires a username and password. It does not say how that first account is created on a new server.
 
 #### Proposal A — Set the username and password during server setup
@@ -774,12 +775,13 @@ Login is locked, including remembered devices and manual logout. Still open: how
 
 **How it works for the user:** The person running the server puts the username and password in a server setup file before starting Nucleus.
 
-**Decision:** pending. Discussion was paused on 2026-12-25 before this was answered.
+**Decision:** The owner creates their own username and password on the server when the server is commissioned. The owner can create other users. Everyone gets their own notes. This is not a shared team notebook. Users can change their password remotely from a settings page on a phone or laptop. See `D-106` through `D-109`.
 
 ### OPEN-05h2 Lost-device revoke
 
-**Status:** Open  
-`D-021` keeps a device signed in until manual logout. `D-100` keeps hidden delete markers until every known signed-in device has synced past the delete. A lost or forgotten device that is never removed can keep those markers forever. This question is whether a signed-in device can be revoked without that device.
+**Status:** Closed  
+**Decision:** Settings lists signed-in devices and can revoke one. After revoke, that device must log in again and no longer holds delete markers open. Changing the password signs out every other device. Those devices must log in again. Last write wins by the time of the change, not the sync time. A later change replaces an earlier change to the same item, including a delete versus an edit: the later of the two wins, and a later edit can bring a deleted note back. If a password change happens while a device is offline, edits that device made before the password change still sync under last write wins. Edits that device made after the password change are discarded permanently. The server keeps no record of those post-password-change edits. The device can make changes again only after it logs in and completes a full sync. See `D-110` through `D-113`.  
+`D-021` keeps a device signed in until sign-out. `D-100` keeps hidden delete markers until every known signed-in device has synced past the delete. A lost or forgotten device that is never removed can keep those markers forever. This question is whether a signed-in device can be revoked without that device.
 
 #### Proposal A — No remote revoke; logout only on the device itself
 
@@ -793,7 +795,102 @@ Login is locked, including remembered devices and manual logout. Still open: how
 
 **How it works for the user:** If a device is lost, change the username or password. Every other signed-in device is logged out and must log in again.
 
-**Decision:** pending
+**Decision:** Settings lists signed-in devices and can revoke one. After revoke, that device must log in again and no longer holds delete markers open. Changing the password signs out every other device. Last write wins by the time of the change, including a delete versus an edit. Offline edits around a password change follow `D-113`. See `D-110` through `D-113`.
+
+### OPEN-05i Day-Topic graph lines and split
+
+**Status:** Closed  
+**Decision:** Each bullet link gets its own dashed line from the Topic to that Day. One Topic and one Day can have several dashed lines. Selecting one of those lines selects only that bullet link, and split moves only that link. This replaces `D-080`'s one Day-to-Topic line that stood in for every bullet link from that Day. See `D-114`.  
+**Why it matters:** `D-080` drew one Day-to-Topic line for every bullet link from that Day. `D-082` says split attaches the bullets or Topics at the other end of the selected lines. The far end of that one line was a Day, so the docs never said which bullet links moved.
+
+Kyle approved this complete-design item with a change. The earlier Proposal that selecting one Day-Topic line moves every bullet link from that Day is not locked. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05j Topic-to-Topic links on a Topic page
+
+**Status:** Closed  
+**Decision:** A Topic's notes are bullets, the same way a Day's notes are bullets. A Topic needs at least one link. Removing the last link removes the Topic. A Topic can link to another Topic or to a bullet. A split makes a new Topic by moving at least one link off the old Topic, but not every link. The moved links leave the old Topic and belong to the new one. Creating a Topic, splitting, merging, adding a link, and removing a link all work from the page view and from the graph view. A Topic page lists and operates on Topic links the same way the graph does. See `D-115` through `D-119`.  
+**Why it matters:** `D-074` listed linked bullets on a Topic page. `D-079` split by selecting those bullets. `D-081` also allows Topic-to-Topic links. Graph split could already move Topic links. Topic pages could not.
+
+Kyle approved this complete-design item as operating rules. Remaining complete-design Proposals stay unlocked, including title on create.
+
+### OPEN-05k Title on create
+
+**Status:** Closed  
+**Decision:** A new Topic is saved only after it has a title. A blank Topic means it starts with empty notes, not an empty title. Cancel before entering a title creates nothing. Split uses the same title rule. See `D-120`.  
+**Why it matters:** `D-011` says Topics have an explicit title. `D-082` requires a title on split. `D-097` creates a blank Topic and did not say whether it could be saved untitled.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked, including the `D-099` collision test.
+
+### OPEN-05l Topic-action collision test
+
+**Status:** Closed  
+**Decision:** Two offline Topic changes collide only when they touch the same link, when one removes a Topic the other still needs, or when both change the same Topic's title or notes. Sharing a Topic is not enough. If they collide, the later change wins and the earlier one is dropped. If they do not collide, both stay, earlier first then later. Time means when the change was made, not when the device synced. Example: merge into Engine and split of different Engine links can both stay. See `D-099`.  
+**Why it matters:** `D-099` said both actions can survive if they touch different links, and the later action wins if they touch the same Topic or the same links. The recorded merge-into-Engine / split-Engine example touches the same Topic even when the links differ.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05m Undo after sync
+
+**Status:** Closed  
+**Decision:** Undo still works for the current app session, even if the change already reached the server. Undo writes a new change with a new time: restore deleted notes or revert the edit. Other devices receive that restore. Closing or reloading the app ends undo, and after that a delete is permanent. See `D-121`.  
+**Why it matters:** `D-037` keeps session undo, including delete, and says undo does not need to survive close or reload. It did not say whether undo still works after the change has already synced.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05n Home-LAN HTTPS
+
+**Status:** Closed  
+**Decision:** The installed app needs a secure connection to keep notes offline. On the Windows development PC, localhost is enough for same-machine use, and HTTPS is preferred. A phone on the home network needs HTTPS. The server serves HTTPS on the home network and on WireGuard, using the same hostname. At home that name points at the local server. Away from home, WireGuard comes first, then the same address. Public ports stay closed. WireGuard is not required at home or for local development. See `D-122`.  
+**Why it matters:** `D-006` uses a local browser on the Windows PC. `D-023` opens the Nucleus webpage on the home network. The installed app needs a secure connection to keep notes offline. Working docs had not locked how HTTPS works on the home network, on the development PC, or over WireGuard.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05o Offline midnight Day
+
+**Status:** Closed  
+**Decision:** A Day always follows the server's time. If the user is traveling, a Day is still the server's day, not the timezone the user is currently in. Offline past midnight uses the server timezone. Notes already written are not moved later. See `D-010` and `D-123`.  
+**Why it matters:** `D-010` said a Day is determined by the local timezone of the Nucleus server. Working docs had not locked what happens if the user is traveling, if a device is offline past midnight, or whether notes already written later move to another Day.
+
+Kyle approved this complete-design item with this travel rule. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05p Split of Topic-owned notes
+
+**Status:** Closed  
+**Decision:** A split moves links only. The original Topic keeps its own notes. The new Topic starts with empty notes. See `D-124`.  
+**Why it matters:** `D-093` says split moves the selected links off the original Topic. Working docs had not locked whether split also moves or copies the original Topic's own notes.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05q New-device download reading
+
+**Status:** Closed  
+**Decision:** After first login on a new device, download all text notes, large files that are recent under `D-049` / `D-051` and fit the large-file size budget, and small files that fit the small-file size budget regardless of age. Small files are not bound by the large-file day window. Older large files download when the user opens them. This is the later `D-055` / `D-059` reading over the older `D-057` sentence. See `D-057` and `D-125`.  
+**Why it matters:** The older `D-057` sentence put small files under the large-file window and the large-file size limit. `D-055` and `D-059` say small files are not bound by that window.
+
+Kyle approved this complete-design item as obvious and already discussed. It is logged as an obvious item and locked so the `D-057` contradiction is closed. Remaining complete-design Proposals stay unlocked.
+
+### OPEN-05r Same-date Day reconcile
+
+**Status:** Closed  
+**Decision:** If two offline devices create the same Day and add notes, the Day is kept and the bullets are merged, with the earlier bullets being higher on the page and the later bullets being lower on the page. Order is by when the bullets were written: earlier higher, later lower. Keep one Day for that date. See `D-126`.  
+**Why it matters:** Two offline devices can create the same date and add notes. The earlier complete-design Proposal appended the discarded Day's bullets after the kept Day's bullets. Kyle's rule orders the merged bullets by when they were written.
+
+Kyle answered this complete-design item. This replaces the Proposal that appended the discarded Day's bullets after the kept Day's bullets. Remaining complete-design Proposals stay unlocked, including clock-offset formula, timestamp ties, and cycle re-anchor.
+
+### OPEN-05s Clock-offset formula
+
+**Status:** Closed  
+**Decision:** Use the NTP four-timestamp offset on Nucleus sync. Each sync measures the difference between the device clock and the Nucleus server clock. Store the last successful offset. Offline edits are stamped as device time plus that offset, so a later change still wins if the device clock is off. Do not use NTP, SNTP, PTP, HTTP Date, or browser/OS clocks as-is. A browser app cannot run NTP or set the device clock. Remaining limit: clock drift during a long offline stretch. See `D-092` and `D-127`.  
+**Why it matters:** `D-092` already measures a clock offset on every sync with a round-trip time check. The complete-design Proposal filled the four-timestamp formula. Working docs had not locked that formula, or that Nucleus must not use NTP, SNTP, PTP, HTTP Date, or browser/OS clocks as-is.
+
+Kyle approved this complete-design item. Remaining complete-design Proposals stay unlocked, including timestamp ties and cycle re-anchor.
+
+### Obvious items
+
+Kyle asked that obvious items be logged.
+
+- Merge keeps one copy of a duplicate link. Not locked. Awaiting bulk review.
+- New-device download follows the later `D-055` / `D-059` reading over the older `D-057` sentence. Logged as obvious and already discussed. Locked as `D-125`.
 
 ### Already deferred on purpose
 
