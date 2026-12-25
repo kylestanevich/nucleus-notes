@@ -2,7 +2,9 @@
 
 Discuss these one at a time. Proposals are written here so they are not lost between chats.
 
-Current discussion: **OPEN-03d2 Dashed vs solid graph lines**
+Current discussion: **OPEN-05h1 First username and password**
+
+Discussion was paused on 2026-12-25 before Kyle answered `OPEN-05h1`. Resume there. After that, ask `OPEN-05h2` lost-device revoke.
 
 ---
 
@@ -78,7 +80,7 @@ WireGuard can hide the server from the public internet. It does not decide what 
 
 A complete answer can combine proposals, for example: F for development, plus B or D for real use. WireGuard can still be used later as the remote network path even if the app also has a login.
 
-**Decision:** pending
+**Decision:** Username and password, remembered per device. See `D-020` through `D-025`.
 
 ---
 
@@ -236,7 +238,8 @@ These are not answered by `D-047` through `D-050`:
 
 ## OPEN-03 Topic graph cards and layout memory
 
-**Status:** Open. Current sub-item: `OPEN-03d2`  
+**Status:** Closed  
+**Decision:** Graph and merge rules are locked in `D-065` through `D-090`. Combined Topic history display details can be worked out later.  
 **Why it matters:** The graph is a secondary visual view. Layout and node types still need decisions.
 
 Locked so far: note taking stays on Day and Topic pages (`D-065`). Graph nodes are titled bubbles or rectangles (`D-066`). Lines are unlabeled (`D-067`). Zoom can reveal a few bullets (`D-068`). More-connected Topics get more emphasis (`D-069`).
@@ -294,8 +297,8 @@ This question is about what the map is for and whether positions should be remem
 
 ### OPEN-03d Topic split and merge
 
-**Status:** Partially closed  
-**Decision:** Merge and split work from both graph and Topic pages. See `D-076` through `D-079`.
+**Status:** Closed  
+**Decision:** Merge and split work from both graph and Topic pages. Split, graph lines, and merge results are locked in `D-076` through `D-090`.
 
 ### OPEN-03d1 Selected graph lines during split
 
@@ -304,24 +307,41 @@ This question is about what the map is for and whether positions should be remem
 
 ### OPEN-03d2 Dashed vs solid graph lines
 
-**Status:** Open  
-Kyle suggested this as a possible way to keep the graph readable:
+**Status:** Closed  
+**Decision:** Solid lines are Topic-to-Topic. Dashed lines are Topic-to-bullet, including Day-to-Topic and Topic-to-Topic drawings of a Topic-owned bullet link. See `D-083`.
 
-- Solid line: Topic to Topic
-- Dashed line: Topic to a bullet, even if the graph only has room to show that as Topic-to-Topic or Day-to-Topic
+### OPEN-03d2a Mixed originating links from one Topic
 
-Confirm whether this visual distinction should be locked.
+**Status:** Closed  
+**Decision:** When a Topic has several originating links, each graph line is styled from the far end of that line's own link. See `D-084`. This is Example 1: one Topic can have a solid line to one Topic, a dashed line to a Day, and a dashed line to another Topic.
+
+### OPEN-03d2b Same two Topics with both a Topic link and a bullet link
+
+**Status:** Closed  
+**Decision:** If the same two Topic bubbles have both a Topic-to-Topic link and a Topic-to-bullet link, the graph shows two lines between them: one solid and one dashed. See `D-085`.
 
 ### OPEN-03d3 Merge results
 
-**Status:** Queued  
-After two or more Topics are merged, it is still open which Topic survives, what happens to the other titles, and how synthesis notes combine.
+**Status:** Closed  
+**Decision:** The original Topic keeps its title. Merging Topics' notes are appended as title bullets with sub-bullets. The original Topic is the drop target, or the Topic page where multi-select started. Linked bullets and Topics move to the original Topic, then the merging Topic is deleted. Disappear and delete are the same thing here. Merging Topic history is copied onto the original Topic. See `D-086` through `D-090`.
+
+### OPEN-03d3a Whether merging Topics disappear after merge
+
+**Status:** Closed  
+**Decision:** Merging Topics disappear after merge. Disappear and delete are the same thing. The original Topic is the drop target, or the Topic page where multi-select was made from. Linked bullets and Topics are added to the original Topic before the merging Topic is deleted. See `D-087` through `D-089`.
+
+### OPEN-03d3b History of a merged Topic
+
+**Status:** Closed  
+**Decision:** Copy the merging Topic's history onto the original Topic, plus the merge. Display and ordering details can be worked out later. See `D-090`.
 
 ---
 
 ## OPEN-04 Offline edit conflicts
 
-**Status:** Open, queued  
+**Status:** Closed  
+**Decision:** Last write wins. The later edit stays. The earlier edit disappears. Edits are compared in server-common time, using a clock offset measured at setup and refreshed on every sync. See `D-091` and `D-092`. Delete still stays deleted (`D-028`).
+
 **Why it matters:** Two devices can edit the same bullet while offline. The system needs a rule that does not silently lose writing.
 
 Example: the phone and the laptop both change the same bullet before either syncs.
@@ -361,5 +381,429 @@ Example: the phone and the laptop both change the same bullet before either sync
 ### Notes for downselection
 
 A likely combination is D plus either B or C. Clock differences between devices also matter if timestamps decide the winner; that can be designed after the user-facing rule is chosen.
+
+**Decision:** Last write wins. See `D-091`.
+
+### OPEN-04a How last write wins decides which edit is later
+
+**Status:** Closed  
+**Decision:** Refresh the server offset on every sync, using a round-trip time check. Offline edits use the last measured offset. See `D-092`.
+
+The proposals below are kept for the record. Kyle chose last write wins. The remaining question was how the system decides which edit is later, because phone and laptop clocks can disagree.
+
+Example: the phone clock is 10 minutes fast. The laptop edits a bullet at 3:00. The phone edits the same bullet at 2:55 real time, but the phone clock says 3:05. A device-clock rule would keep the phone edit even though the laptop edit happened later in real time.
+
+#### Proposal A — Use each device's own edit timestamp
+
+**How it works for the user:** Whichever device clock says the edit happened later wins.
+
+**Good for:** Simple. Matches "last write" in the ordinary sense.
+
+**Weak for:** A wrong device clock can keep the older real-world edit.
+
+#### Proposal B — Use the time the server receives each edit
+
+**How it works for the user:** Whichever edit reaches the home server later wins. A device that stayed offline longer can overwrite an edit that already synced.
+
+**Good for:** One clock: the server. Device clock errors do not decide the winner.
+
+**Weak for:** This is last-to-sync, not last-to-edit. An older offline edit can replace a newer edit that already reached the server.
+
+#### Proposal C — Use device timestamps, with the server clock as a check
+
+**How it works for the user:** Normal edits use device time. If a device timestamp is far ahead of the server, the server treats that timestamp as suspect.
+
+**Good for:** Keeps last-to-edit in the usual case, and limits damage from a badly wrong clock.
+
+**Weak for:** Needs a rule for how far ahead is too far.
+
+#### Proposal D — Record a server offset at device setup
+
+**How it works for the user:** During device setup, Nucleus records the device clock and the server clock. The device then knows its offset from the server. Later edits are converted to a shared server time before last write wins compares them.
+
+**Good for:** Corrects a clock that is already wrong at setup. Keeps last-to-edit instead of last-to-sync.
+
+**Weak for:** A setup-only offset goes stale. Device clocks drift, and a user can change the device clock later. A long offline stretch after setup can reopen the same clock problem.
+
+#### Proposal E — Refresh the server offset on every sync, using a round-trip time check
+
+**How it works for the user:** Same shared server time as Proposal D, except the offset is measured again whenever the device can reach the server. The device notes when it sent the request and when the reply came back, so network delay is included in the offset. Offline edits use the last measured offset.
+
+**Good for:** More mechanical than a one-time setup stamp. Clock drift is corrected the next time the device is online. Last write wins still compares when the edits were made.
+
+**Weak for:** During a long offline stretch, the stored offset can still drift a little. This is usually seconds, not the 10-minute setup error.
+
+#### Proposal F — Ignore wall clocks; use sync order and a fixed tie-break
+
+**How it works for the user:** If one edit already reached the server before the other device made its edit, the later synced edit wins. If both edits were made offline without seeing each other, a fixed rule picks the winner, such as server arrival order or a device id.
+
+**Good for:** No device-clock math. Fully mechanical.
+
+**Weak for:** Concurrent offline edits are no longer decided by which person actually typed later.
+
+#### Notes for downselection
+
+Delete still stays deleted (`D-028`), even if a later edit arrives after the delete.
+
+Kyle proposed Proposal D. The more mechanical form of that same idea is Proposal E: measure the offset at setup and again on every later sync.
+
+**Decision:** Proposal E. See `D-092`.
+
+---
+
+## OPEN-05 Remaining design gaps found in the 2026-12-25 audit
+
+**Status:** Open  
+**Why it matters:** `OPEN-01` through `OPEN-04` are closed, but a review of `docs/working/` against the original baseline found product and schema questions that were never asked. These should be closed, or explicitly deferred, before treating design as finished.
+
+Discuss these one at a time.
+
+### OPEN-05a Split: do selected links leave the original Topic?
+
+**Status:** Closed  
+**Decision:** Split moves the selected links off the original Topic. At least one link must remain on the original Topic. Split does not link the old and new Topics together. See `D-093` through `D-095`.
+
+### OPEN-05b Can a Topic exist with Topic links but no bullets?
+
+**Status:** Closed  
+**Decision:** A Topic can live with Topic links and no bullets. It remains as long as it has at least one link of either kind. See `D-014`, `D-036`, and `D-096`.
+
+### OPEN-05c How Topics are created besides split and merge
+
+**Status:** Closed  
+**Decision:** Select the bullet or Topic first, then create a blank Topic linked to that selection. A Topic cannot be created and linked later. Multiple selected items all link to the new Topic. See `D-097`.
+
+The earlier proposals and clarifications are kept for the record.  
+The original spec creates Topics by promoting one bullet, bridging two bullets, linking to an existing Topic, or making a meta-Topic. `WORK.md` still lists promote, pair, and meta-Topic history. Working decisions lock split and merge, and they lock link/unlink, but they never locked the everyday create-Topic actions.
+
+A Topic can now live with Topic links and no bullets (`D-096`).
+
+#### Proposal A — Promote, pair, and link; no separate meta-Topic
+
+**How it works for the user:** From a daily bullet, promote it into a new Topic, or pair two bullets into a new Topic. Link a bullet or Topic to an existing Topic. Merge combines overlapping Topics. There is no extra meta-Topic action.
+
+**Good for:** Covers everyday capture and connecting. Merge already combines Topics.
+
+**Weak for:** There is no dedicated "group these two Topics under a broader Topic" action, unless the user creates a Topic and links them.
+
+#### Proposal B — Also keep meta-Topic
+
+**How it works for the user:** Same as A, plus Combine Two Topics: create a higher-level Topic that links the selected Topics, without deleting them.
+
+**Good for:** Matches the original spec. Useful if grouping should not merge notes.
+
+**Weak for:** Overlaps with creating a Topic and linking other Topics to it. Merge already handles overlapping Topics.
+
+#### Proposal C — Create a blank titled Topic, then link
+
+**How it works for the user:** The user creates a Topic by giving it a title. Links are added afterward from bullets or other Topics. Promote and pair are shortcuts for that same result.
+
+**Good for:** One create path. Split already creates a titled Topic this way.
+
+**Weak for:** More steps for the common "this bullet should become a Topic" case, unless promote remains as a shortcut.
+
+#### Notes for downselection
+
+Link and unlink are already locked (`D-012`, `D-013`). Split and merge are already locked. This question is only about the other ways a Topic first appears.
+
+Kyle said the idea of Proposal B is that a new Topic can be created by linking to an existing Topic. That can mean:
+
+- There is no separate meta-Topic command.
+- From an existing Topic, the user creates a new titled Topic and links the two Topics.
+- Because a Topic can live with Topic links and no bullets (`D-096`), that new Topic can stand even before it has daily notes.
+
+Linking to an existing Topic does not create a Topic by itself. The create step is making the new Topic; the link is what connects it.
+
+Kyle then clarified the create flow:
+
+- The original spec used "meta-Topic" for a higher-level Topic created to group other Topics. That term is not needed if the create flow is select-then-create.
+- A Topic cannot be created first and linked later. The item to link is selected first, then a blank Topic is created.
+- "Promote" was only a name for: select a bullet, then create a Topic linked to that bullet.
+
+**Decision:** Select first, then create a blank Topic linked to the selection. See `D-097`.
+
+### OPEN-05d Last-write-wins scope
+
+**Status:** Closed  
+**Decision:** Last write wins applies to the whole bullet. If the laptop edit is later, the earlier phone edit is lost, even if the phone changed a different part of that bullet. See `D-098`.  
+`D-091` says last write wins: the later edit stays and the earlier edit disappears. Kyle asked for examples because the scope was unclear.
+
+The question is not whether last write wins. That is already locked. The question is what counts as "the edit" when two devices change the same bullet in different ways.
+
+Start with this shared bullet on both phone and laptop:
+
+- Text: `Check carb jetting`
+- Place: under `Engine work`
+- Checkbox: unchecked
+
+Then both devices go offline.
+
+#### Example 1 — Both devices change the same text
+
+- Phone changes the text to `Check carb jetting this weekend`
+- Laptop changes the text to `Carb jetting done`
+
+Both devices changed the same thing: the text. Last write wins keeps the later text. The earlier text disappears. Whole-bullet and field-level rules do the same thing here.
+
+#### Example 2 — One device moves the bullet; the other edits the text
+
+- Phone indents the bullet so it sits under `Carburetor`
+- Laptop leaves the place alone and changes the text to `Check carb jet size, not mixture`
+
+This is the case that needs a scope rule.
+
+**Whole-bullet last write wins:** the later whole bullet wins. If the laptop edit is later, the new text stays and the phone's indent is lost. If the phone edit is later, the indent stays and the laptop text is lost.
+
+**Field-level last write wins:** place and text are separate. After sync, the bullet is indented under `Carburetor` and the text is `Check carb jet size, not mixture`.
+
+#### Example 3 — One device checks the box; the other edits the text
+
+- Phone checks the checkbox
+- Laptop changes the text to `Carb jetting done`
+
+**Whole-bullet:** one later whole bullet wins, so either the check or the new text can be lost.
+
+**Field-level:** the box stays checked and the text becomes `Carb jetting done`.
+
+Kyle confirmed that the most recent edit wins, even if that device syncs later. That is already `D-091` and `D-092`. The remaining Example 2 question is whether the later laptop text edit replaces the whole bullet, including the phone indent, or only replaces the text.
+
+#### Example 4 — Topic actions, not bullet fields
+
+- Phone merges `Carburetor` into `Engine`
+- Laptop splits some `Engine` links into a new `Fuel` Topic
+
+These are not text, place, or checkbox changes. They are whole Topic actions. A later question can decide those after the bullet-scope rule is chosen.
+
+#### Proposal A — Whole-bullet last write wins
+
+**How it works for the user:** In Examples 2 and 3, the later whole bullet wins. One of the two changes can disappear.
+
+#### Proposal B — Field-level last write wins
+
+**How it works for the user:** In Examples 2 and 3, both changes survive. In Example 1, the later text still wins.
+
+#### Proposal C — Field-level for ordinary edits; whole-action last write wins for merge, split, link, and unlink
+
+**How it works for the user:** Examples 1 through 3 use Proposal B. Example 4 uses last write wins on the Topic action as a whole.
+
+**Decision:** Whole-bullet last write wins. See `D-098`.
+
+### OPEN-05d1 Last write wins for Topic actions
+
+**Status:** Closed  
+**Decision:** If two offline Topic actions touch different links, both can survive. If they touch the same Topic or the same links, the later action wins. See `D-099`.  
+Bullet conflicts now use whole-bullet last write wins (`D-098`). Topic actions still need a rule.
+
+Example: both devices are offline.
+
+- Phone merges `Carburetor` into `Engine`
+- Laptop splits some `Engine` links into a new `Fuel` Topic
+
+#### Proposal A — Later Topic action wins as a whole
+
+**How it works for the user:** The later Topic action stays. The earlier Topic action is lost, even if the two actions touched different links.
+
+#### Proposal B — Keep both Topic actions when they do not collide
+
+**How it works for the user:** If the merge and split touch different links, both can survive. If they touch the same Topic or the same links, the later action wins.
+
+#### Proposal C — Apply the later action on top of the earlier one when possible
+
+**How it works for the user:** Sync tries to keep both actions by applying the earlier one first, then the later one. If the later action can no longer run, it is dropped.
+
+**Decision:** Keep both Topic actions when they do not collide. See `D-099`.
+
+### OPEN-05e Hidden delete markers and long-offline devices
+
+**Status:** Closed  
+**Decision:** Keep hidden delete markers until every known signed-in device has synced past the delete. Lost-device removal is still `OPEN-05h`. See `D-100`.  
+`D-028` and `D-035` keep a hidden delete history so an offline device cannot revive a deleted note. No retention rule was locked. If a device stays offline longer than that hidden history is kept, a deleted note could return.
+
+Example: the laptop deletes a bullet. The phone is offline for a long time and still has that bullet. When the phone comes back, the hidden delete marker is what keeps the bullet from returning.
+
+#### Proposal A — Keep hidden delete markers forever
+
+**How it works for the user:** A deleted note stays deleted, no matter how long a device was offline.
+
+**Good for:** Delete stays deleted with no time limit. Matches `D-028`.
+
+**Weak for:** The hidden history grows over years. For a personal notes app this is usually small.
+
+#### Proposal B — Keep hidden delete markers for a long fixed time, then drop them
+
+**How it works for the user:** A device that returns within that time still sees the delete. A device offline longer than that could revive the deleted note.
+
+**Good for:** Hidden history does not grow forever.
+
+**Weak for:** Needs a time limit. A long-offline phone can bring deleted notes back.
+
+#### Proposal C — Keep hidden delete markers until every known device has synced past the delete
+
+**How it works for the user:** The marker stays until each signed-in device has come back and received the delete.
+
+**Good for:** Covers long-offline devices that the server still knows about.
+
+**Weak for:** A forgotten or lost device can keep markers forever unless that device is removed.
+
+**Decision:** Keep markers until every known device has synced past the delete. See `D-100`.
+
+### OPEN-05f Topic history view
+
+**Status:** Closed  
+**Decision:** Keep Topic history in the background only. There is no history screen. See `D-101`.  
+`D-090` already says combined history display details can wait. It is still unsaid whether the user sees a Topic history timeline at all. The original spec had an uneditable History Timeline on each Topic. `WORK.md` still lists Topic history.
+
+#### Proposal A — Show a Topic history view
+
+**How it works for the user:** Each Topic has a history the user can open. It lists structural changes such as create, link, unlink, split, and merge. Combined merge history display details can still wait.
+
+#### Proposal B — Keep history in the background only
+
+**How it works for the user:** The system records Topic history for sync and merge, but there is no history screen. The user works from the current notes.
+
+#### Proposal C — Decide later, after Topic pages exist
+
+**How it works for the user:** History is stored. Whether it is shown can wait until Topic pages are in use.
+
+**Decision:** Keep history in the background only. See `D-101`.
+
+### OPEN-05g Graph and Topic page leftovers
+
+**Status:** Closed  
+**Decision:** Expanded graph bubbles are view only (`D-102`). The graph shows Days that link to a Topic, plus recent Days, with a recent-Day setting defaulting to 7 days (`D-103`, `D-104`). A Topic page can be side by side when there is enough space, with the option to force either layout; limited space forces stacked notes first, then linked bullets below (`D-105`).
+
+### OPEN-05g1 Can an expanded graph bubble edit notes?
+
+**Status:** Closed  
+**Decision:** Expanded graph bubbles are view only. To edit, use Open page. See `D-102`.  
+`D-065` says normal note taking happens on the Day page or Topic page. The graph is a separate visual view. `D-072` says clicking a bubble expands it so the notes can be viewed, with Open page and Collapse bubble.
+
+#### Proposal A — Expanded bubbles are view only
+
+**How it works for the user:** Expand a bubble to read the notes. To edit, use Open page.
+
+#### Proposal B — Expanded bubbles can edit notes in place
+
+**How it works for the user:** Expand a bubble and edit the notes there, without leaving the graph.
+
+#### Proposal C — View by default; Open page to edit
+
+**How it works for the user:** Same as A. The expanded bubble is for reading and comparing. Editing happens on the Day or Topic page.
+
+**Decision:** Expanded bubbles are view only. See `D-102`.
+
+### OPEN-05g2 Which Day bubbles appear on the graph?
+
+**Status:** Closed  
+**Decision:** Show Days that link to a Topic, plus recent Days even if they have no Topic links yet. See `D-103`.  
+`D-070` says Days appear as their own graph bubbles, labeled by date. A Day bubble is the least important bubble. It does not say whether every Day appears, or only Days that link to a Topic.
+
+#### Proposal A — Show only Days that link to a Topic
+
+**How it works for the user:** A Day with no Topic links stays off the graph. Days that have Topic links appear as date bubbles.
+
+#### Proposal B — Show every Day
+
+**How it works for the user:** Every Day appears as its own bubble, even if none of its bullets are linked to a Topic.
+
+#### Proposal C — Show linked Days, plus recent Days
+
+**How it works for the user:** Days with Topic links appear. Recent Days also appear even if they have no Topic links yet.
+
+**Decision:** Show linked Days, plus recent Days. See `D-103`.
+
+### OPEN-05g2a How long a Day counts as recent on the graph
+
+**Status:** Closed  
+**Decision:** A setting, starting default 7 days. See `D-104`.  
+`D-103` shows recent Days on the graph even if they have no Topic links. The recent window is still open. A Day is determined by the server timezone (`D-010`).
+
+#### Proposal A — Last 7 days
+
+**How it works for the user:** Today and the previous 6 Days appear even with no Topic links.
+
+#### Proposal B — Last 30 days
+
+**How it works for the user:** The last 30 Days appear even with no Topic links. This matches the starting recent-file window.
+
+#### Proposal C — A setting, default 7 or 30 days
+
+**How it works for the user:** The user can change how many recent Days appear on the graph.
+
+**Decision:** A setting, default 7 days. See `D-104`.
+
+### OPEN-05g3 Topic page layout of synthesis notes and linked bullets
+
+**Status:** Closed  
+**Decision:** Side by side when there is enough space, with the option to force either layout. Limited space forces stacked notes first, then newest-first linked bullets below. See `D-105`.  
+A Topic has its own notes, and `D-074` says the bottom of a Topic page lists linked bullets newest first. The original spec put synthesis notes and linked stream notes side by side. That layout was never locked.
+
+#### Proposal A — Synthesis notes first, linked bullets below
+
+**How it works for the user:** The Topic page starts with the Topic's own notes. The newest-first linked bullets are at the bottom, as `D-074` already says.
+
+#### Proposal B — Side by side on a wide screen
+
+**How it works for the user:** On a laptop, synthesis notes and linked bullets sit side by side. On a phone, they stack.
+
+#### Proposal C — Linked bullets first, synthesis notes below
+
+**How it works for the user:** The Topic page starts with the newest linked bullets. The Topic's own notes come after.
+
+**Decision:** Side by side when space allows, with a forced stacked layout when space is limited. See `D-105`.
+
+### OPEN-05h Account setup and lost devices
+
+**Status:** Open  
+Login is locked, including remembered devices and manual logout. Still open: how the first username and password are created on a new server, and whether a lost signed-in device can be revoked without that device.
+
+### OPEN-05h1 First username and password
+
+**Status:** Open  
+`D-020` requires a username and password. It does not say how that first account is created on a new server.
+
+#### Proposal A — Set the username and password during server setup
+
+**How it works for the user:** When the server is first started, setup asks for the username and password. After that, devices log in with those credentials.
+
+#### Proposal B — First browser visit creates the account
+
+**How it works for the user:** The first time anyone opens Nucleus, that person chooses the username and password. Later visits log in.
+
+#### Proposal C — A setup file on the server
+
+**How it works for the user:** The person running the server puts the username and password in a server setup file before starting Nucleus.
+
+**Decision:** pending. Discussion was paused on 2026-12-25 before this was answered.
+
+### OPEN-05h2 Lost-device revoke
+
+**Status:** Open  
+`D-021` keeps a device signed in until manual logout. `D-100` keeps hidden delete markers until every known signed-in device has synced past the delete. A lost or forgotten device that is never removed can keep those markers forever. This question is whether a signed-in device can be revoked without that device.
+
+#### Proposal A — No remote revoke; logout only on the device itself
+
+**How it works for the user:** A lost phone stays signed in unless someone still has the phone and logs it out. Hidden delete markers stay until that phone syncs.
+
+#### Proposal B — Settings can list signed-in devices and revoke one
+
+**How it works for the user:** From a remaining signed-in device, open settings, see the known devices, and revoke the lost one. After revoke, that device must log in again, and it no longer holds delete markers open.
+
+#### Proposal C — Change the password to sign every other device out
+
+**How it works for the user:** If a device is lost, change the username or password. Every other signed-in device is logged out and must log in again.
+
+**Decision:** pending
+
+### Already deferred on purpose
+
+These are not forgotten. They were parked:
+
+- Combined Topic history display details, now moot because history is background only (`D-101`)
+- Richer text later (`D-004`)
+- Cache size defaults revisited after usage (`D-056`, `D-059`)
+- 3D mesh and CAD viewing later (`WORK.md`)
+- Public user documentation later (`D-002`)
+- Backup and disk strategy out of scope (`D-009`)
 
 **Decision:** pending

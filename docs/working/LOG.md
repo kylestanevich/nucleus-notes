@@ -397,3 +397,278 @@ Kyle clarified:
 Locked as `D-080` through `D-082`. `OPEN-03d1` closed. Left open: `OPEN-03d2` dashed vs solid lines, `OPEN-03d3` merge results, and `OPEN-04` conflicts.
 
 Next chat pickup: read `STATUS.md`, then continue `OPEN-03d2`.
+
+## 2026-12-25 — OPEN-03d2 proposals written
+
+A fresh chat picked up from `STATUS.md`. `OPEN-03d2` is still the current item.
+
+Wrote proposals for dashed vs solid graph lines:
+
+- A: all lines look the same
+- B: solid Topic-to-Topic, dashed Topic-to-bullet, including Day-to-Topic and Topic-to-Topic lines that stand in for a Topic-owned bullet link
+- C: dashed only for Day-to-Topic
+- D: one resting style; show the link kind when a line is selected
+
+Next discussion: confirm `OPEN-03d2`.
+
+## 2026-12-25 — OPEN-03d2 closed
+
+Kyle chose Proposal B, and added a mixed-link rule:
+
+- Solid line: Topic to Topic
+- Dashed line: Topic to a bullet, even if the graph draws that as Topic-to-Topic or Day-to-Topic
+- When two Topics have multiple originating link types, each line uses the style for the far end of that link: bullet or Topic
+
+Locked as `D-083` and `D-084`. If both link types exist between the same two Topic bubbles, both line styles are shown. `OPEN-03d2` closed.
+
+Next discussion: `OPEN-03d3` what happens to the original Topics after merge.
+
+## 2026-12-25 — OPEN-03d2a reopened mixed graph lines
+
+Kyle asked to review the mixed-link sentence before merge, because he was not sure it matched his intent:
+
+> If two Topics have more than one originating link type, each line uses the style for the far end of that link: dashed for a bullet, solid for a Topic. If both kinds exist between the same two Topic bubbles, both line styles are shown.
+
+`D-083` stays locked. `D-084` is under review. Merge is queued again.
+
+The review split two cases:
+
+- One Topic with several outgoing links to different far ends
+- The same two Topics with both a Topic-Topic link and a Topic-bullet link
+
+Next discussion: `OPEN-03d2a` mixed graph lines between the same two Topics.
+
+## 2026-12-25 — OPEN-03d2a closed as Example 1
+
+Kyle said Example 1 is exactly what he had in mind: one Topic with several originating links, each line styled from its own far end.
+
+He did not understand Example 2, the case where the same two Topics have both a Topic-Topic link and a Topic-bullet link.
+
+Locked as `D-084`. `OPEN-03d2a` closed. Left open as `OPEN-03d2b`: explain Example 2, then decide or set aside the same-pair drawing.
+
+Next discussion: `OPEN-03d2b` same two Topics with both a Topic link and a bullet link.
+
+## 2026-12-25 — OPEN-03d2b closed
+
+Kyle understood Example 2 and chose two lines if possible: one solid and one dashed, when the same two Topic bubbles have both a Topic-to-Topic link and a Topic-to-bullet link.
+
+Locked as `D-085`. `OPEN-03d2b` and `OPEN-03d2` closed.
+
+Next discussion: `OPEN-03d3` what happens to the original Topics after merge.
+
+## 2026-12-25 — OPEN-03d3 partly closed
+
+Kyle described merge results:
+
+- The original Topic title is kept.
+- Notes from the merging Topics are appended to the end of the original Topic's notes.
+- Each merging Topic title becomes a bullet, and that Topic's notes become the sub-bullets.
+- The note taker then edits the notes to clean up the merge, for example by removing the newly created title bullet and de-indenting the former sub-bullets.
+
+Locked as `D-086`. Left open as `OPEN-03d3a`: whether the merging Topics disappear after their notes are copied into the original Topic.
+
+Next discussion: `OPEN-03d3a` whether merging Topics disappear after merge.
+
+## 2026-12-25 — OPEN-03d3a closed
+
+Kyle chose Proposal A and added:
+
+- The original Topic is the one that was dragged onto, or the page where the multi-select was made from.
+- Linked bullets or Topics get added to the original Topic before the merged Topic is removed.
+- Once a Topic is merged, it can be deleted.
+
+Locked as `D-087` through `D-089`. `OPEN-03d3a` closed. Left open as `OPEN-03d3b`: history of a merged Topic.
+
+Next discussion: `OPEN-03d3b` history of a merged Topic.
+
+## 2026-12-25 — OPEN-03d3b and OPEN-03 closed
+
+Kyle clarified that disappear and delete are the same thing in merge.
+
+He chose Proposal B for history: copy the merging Topic's history onto the original Topic. He does not yet know how the display details will work out.
+
+Locked as updates to `D-087` and `D-089`, and new `D-090`. Combined history display details can be worked out later. `OPEN-03d3b`, `OPEN-03d3`, and `OPEN-03` closed.
+
+Next discussion: `OPEN-04` offline edit conflicts.
+
+## 2026-12-25 — OPEN-04 partly closed
+
+Kyle chose Proposal A: last write wins. The later edit stays. The earlier edit disappears.
+
+Locked as `D-091`. Delete still stays deleted (`D-028`). Left open as `OPEN-04a`: how the system decides which edit is later when device clocks can disagree.
+
+Next discussion: `OPEN-04a` how last write wins decides which edit is later.
+
+## 2026-12-25 — OPEN-04a clock-offset proposal
+
+Kyle proposed recording timestamps at device setup so each device knows its offset from the server. Edits could then be compared in a shared server time.
+
+That setup offset is recorded as Proposal D. The more mechanical form is Proposal E: measure the offset at setup and again on every sync, using a round-trip time check. Proposal F ignores wall clocks and uses sync order plus a fixed tie-break.
+
+Next discussion: `OPEN-04a` how last write wins decides which edit is later.
+
+## 2026-12-25 — OPEN-04a and OPEN-04 closed
+
+Kyle chose the refreshed server-offset method.
+
+Locked as `D-092`: at device setup, and again on every successful sync, the device measures its clock offset against the server with a round-trip time check. Offline edits use the last measured offset. Last write wins compares edits in that server-common time.
+
+`OPEN-04a` and `OPEN-04` closed. The listed open design items are closed.
+
+Next discussion: whether the current design footing is enough to start implementation.
+
+## 2026-12-25 — Working-docs audit found remaining design gaps
+
+Kyle asked for a double-check of `docs/working/` to confirm there were truly no more design decisions.
+
+`OPEN-01` through `OPEN-04` are closed. The audit found questions that were never asked:
+
+- `OPEN-05a` whether split moves or copies the selected links
+- `OPEN-05b` whether a Topic can exist with Topic links but no bullets
+- `OPEN-05c` how Topics are created besides split and merge
+- `OPEN-05d` last-write-wins scope
+- `OPEN-05e` hidden delete-marker retention for long-offline devices
+- `OPEN-05f` whether the user sees a Topic history view
+- `OPEN-05g` graph and Topic page leftovers
+- `OPEN-05h` first account setup and lost-device revoke
+
+Also fixed a leftover `OPEN-01` line that still said `Decision: pending`.
+
+Next discussion: `OPEN-05a` whether split moves or copies the selected links.
+
+## 2026-12-25 — OPEN-05a closed
+
+Kyle agreed that split should move the selected links off the original Topic. He added:
+
+- Split is not allowed if every link is selected. At least one link must remain on the original Topic.
+- Split does not create a link between the split Topics. A split is meant to break a Topic up for more granularity.
+
+Locked as `D-093` through `D-095`. `OPEN-05a` closed.
+
+Next discussion: `OPEN-05b` whether a Topic can exist with Topic links but no bullets.
+
+## 2026-12-25 — OPEN-05b closed
+
+Kyle chose Proposal B: a Topic can live with Topic links and no bullets. It remains as long as it has at least one link of either kind.
+
+Locked as `D-096`. `D-014` and `D-036` were updated so the last remaining link may be a bullet link or a Topic link. `OPEN-05b` closed.
+
+Next discussion: `OPEN-05c` how Topics are created besides split and merge.
+
+## 2026-12-25 — OPEN-05c clarification
+
+Kyle said the idea of Proposal B is that a new Topic can be created by linking to an existing Topic.
+
+No create-Topic decision yet. Linking alone does not create a Topic. The open point is whether creating a new Topic and linking it to an existing Topic replaces a separate meta-Topic action.
+
+Next discussion: confirm `OPEN-05c` create-Topic actions.
+
+## 2026-12-25 — OPEN-05c create-flow clarification
+
+Kyle did not understand the term meta-Topic. He said a Topic cannot be created and linked later. The item to link is selected first, then a blank Topic is created.
+
+He asked whether "promote" means selecting a bullet and then creating a Topic with a link to that bullet.
+
+No create-Topic decision yet.
+
+Next discussion: confirm `OPEN-05c` select-then-create Topic flow.
+
+## 2026-12-25 — OPEN-05c closed
+
+Kyle confirmed the create rule: select the item to link first, then create a blank Topic linked to the selection. If more than one item is selected, the new Topic is linked to all of them.
+
+Locked as `D-097`. `OPEN-05c` closed.
+
+Next discussion: `OPEN-05d` last-write-wins scope.
+
+## 2026-12-25 — OPEN-05d examples requested
+
+Kyle was lost without an example of last-write-wins scope.
+
+Wrote four examples into `OPEN.md`: same-text edits, move versus text, checkbox versus text, and Topic actions such as merge versus split.
+
+No scope decision yet.
+
+Next discussion: `OPEN-05d` last-write-wins scope, using those examples.
+
+## 2026-12-25 — OPEN-05d edit time versus sync time
+
+Kyle said the most recent edit wins. If the laptop edited after the phone, the laptop edit gets priority even if the laptop syncs after the phone.
+
+That matches `D-091` and `D-092`: last write wins uses edit time in server-common time, not sync arrival order.
+
+`OPEN-05d` is still open. The remaining question is whether a later laptop text edit replaces the whole bullet, including a phone indent the laptop did not change, or only replaces the text.
+
+Next discussion: `OPEN-05d` whether a later edit replaces the whole bullet or only the changed field.
+
+## 2026-12-25 — OPEN-05d closed
+
+Kyle said that because the phone edit was made before the laptop edit, the phone edit is lost.
+
+Locked as `D-098`: last write wins applies to the whole bullet. `OPEN-05d` closed. Left open as `OPEN-05d1`: last write wins for Topic actions such as merge and split.
+
+Next discussion: `OPEN-05d1` last write wins for Topic actions.
+
+## 2026-12-25 — OPEN-05d1 closed
+
+Kyle chose Proposal B: if two offline Topic actions touch different links, both can survive. If they touch the same Topic or the same links, the later action wins.
+
+Locked as `D-099`. `OPEN-05d1` closed.
+
+Next discussion: `OPEN-05e` how long hidden delete markers are kept.
+
+## 2026-12-25 — OPEN-05e closed
+
+Kyle chose Proposal C: keep hidden delete markers until every known signed-in device has synced past the delete.
+
+Locked as `D-100`. Lost-device removal remains `OPEN-05h`. `OPEN-05e` closed.
+
+Next discussion: `OPEN-05f` whether the user sees a Topic history view.
+
+## 2026-12-25 — OPEN-05f closed
+
+Kyle chose Proposal B: keep Topic history in the background only. There is no history screen.
+
+Locked as `D-101`. `D-090` was updated to match. `OPEN-05f` closed.
+
+Next discussion: `OPEN-05g1` whether an expanded graph bubble can edit notes.
+
+## 2026-12-25 — OPEN-05g1 closed
+
+Kyle chose Proposal A: expanded graph bubbles are view only. To edit notes, use Open page.
+
+Locked as `D-102`. `OPEN-05g1` closed.
+
+Next discussion: `OPEN-05g2` which Day bubbles appear on the graph.
+
+## 2026-12-25 — OPEN-05g2 closed
+
+Kyle chose Proposal C: show Days that link to a Topic, plus recent Days even if they have no Topic links yet.
+
+Locked as `D-103`. Left open as `OPEN-05g2a`: how long a Day counts as recent on the graph.
+
+Next discussion: `OPEN-05g2a` how long a Day counts as recent on the graph.
+
+## 2026-12-25 — OPEN-05g2a closed
+
+Kyle chose Proposal C with a default of 7: how many recent Days appear on the graph is a setting, starting default 7 days.
+
+Locked as `D-104`. `D-103` was updated to drop the open window note. `OPEN-05g2a` closed.
+
+Next discussion: `OPEN-05g3` Topic page layout of synthesis notes and linked bullets.
+
+## 2026-12-25 — OPEN-05g3 closed
+
+Kyle chose side by side, with the option to force either layout when the window has enough space. If space is limited, the page is forced to stacked: the Topic's own notes first, then the newest-first linked bullets below.
+
+Locked as `D-105`. `D-074` was updated so newest-first linked bullets are at the bottom when stacked, and in the other pane when side by side. `OPEN-05g3` closed.
+
+Next discussion: `OPEN-05h1` how the first username and password are created.
+
+## 2026-12-25 — Discussion paused before OPEN-05h1
+
+Kyle asked to table the remaining design questions for a later chat. `OPEN-05h1` was asked and not answered. No new decision was locked.
+
+`OPEN-05g` was marked closed because `OPEN-05g1` through `OPEN-05g3` are closed. `OPEN-05h2` was written for the still-open lost-device revoke question.
+
+Next discussion: `OPEN-05h1` how the first username and password are created. After that, `OPEN-05h2` lost-device revoke.

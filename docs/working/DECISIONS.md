@@ -26,7 +26,7 @@ Decisions here override the original baseline documents until those files are up
 - **D-011** Topics have an explicit title.
 - **D-012** A bullet may belong to many Topics.
 - **D-013** A bullet can be unlinked from a Topic.
-- **D-014** A Topic never remains with zero linked bullets. Removing the last link deletes the Topic.
+- **D-014** A Topic remains as long as it has at least one link, to a bullet or to another Topic. A Topic may exist with Topic links and no bullets. Removing the last remaining link deletes the Topic.
 - **D-015** Linking a bullet to a Topic always includes that bullet's sub-bullets. If a sub-bullet does not belong with the Topic, reorganize the notes so that sub-bullet sits under a different main bullet.
 - **D-016** Bullet content starts with text, links, and checkboxes.
 - **D-026** Deleting a bullet or Topic removes it from the notes. There is no archive workflow, and the user does not need to see when it was deleted. Delete exists for notes that were wrong and are better removed than corrected. Adding is the common path; delete must still be allowed.
@@ -39,7 +39,7 @@ Decisions here override the original baseline documents until those files are up
 - **D-033** Deleting a Topic removes the Topic itself, including its title, its own notes, its history, and its links.
 - **D-034** Linked daily bullets live on their Days. Deleting a Topic does not alter those bullets. Other Topics that share the same bullets keep them.
 - **D-035** To the user, delete is permanent once it can no longer be undone in the current session. In the background, the system keeps a hidden delete history so the next sync can carry that delete to devices that were offline.
-- **D-036** Deleting the final link of a Topic is the same as deleting the Topic. The Topic, its title, its own notes, its history, and its remaining links go away. Linked daily bullets that still exist on their Days are not altered.
+- **D-036** Deleting the final remaining link of a Topic is the same as deleting the Topic. That final link may be a bullet link or a Topic link. The Topic, its title, its own notes, its history, and its remaining links go away. Linked daily bullets that still exist on their Days are not altered.
 - **D-037** Undo works like Ctrl-Z for mistakes, including delete. For now, keep a reasonable local undo stack for the current app session on that device, capped at about 100 steps, with redo. Undo is not a trash view, does not sync as a history browser, and does not need to survive closing or reloading the app. Sync still records the notes as they stand after any undo.
 - **D-038** If a bullet with a file is deleted, that file is deleted too. If another remaining bullet still uses the same file, keep the file. The same rule applies when Topic-owned notes with files are deleted.
 - **D-039** Files generally live on their own bullet. Example: a text bullet says to see the following chart, and a sub-bullet holds the chart image.
@@ -77,7 +77,7 @@ Decisions here override the original baseline documents until those files are up
 - **D-071** Graph bubble positions are remembered on this device only. The user can reset the bubbles to the automatic arrangement.
 - **D-072** Clicking a graph bubble expands it so the notes can be viewed. The expanded bubble has an **Open page** button that leaves the graph for the Day or Topic page, and a **Collapse bubble** button that shrinks it again.
 - **D-073** Multiple graph bubbles can be expanded at once for a detailed or side-by-side view.
-- **D-074** The bottom of a Topic page lists the notes from bullets linked to that Topic. The most recent bullet or sub-bullet is shown first.
+- **D-074** Linked bullets on a Topic page are listed newest first. When the page is stacked, that list is at the bottom. When the page is side by side, the linked bullets are the other pane.
 - **D-075** Clicking a linked bullet on a Topic page opens the Day page that contains that bullet, so the notes can be edited or copied.
 - **D-076** Merge from the graph is done by dragging a Topic bubble onto another Topic bubble.
 - **D-077** Merge from a Topic page is done by clicking Merge, then multi-selecting Topics from a list. The page can also send the user to the graph to visually select all Topics that should be merged.
@@ -86,6 +86,29 @@ Decisions here override the original baseline documents until those files are up
 - **D-080** Topics link to bullets inside Days. To keep the graph from getting cluttered, Day-to-Topic lines are drawn between the Day bubble and the Topic bubble, not between each bullet and the Topic.
 - **D-081** A Topic can link to another Topic. A bullet inside a Topic can also link to another Topic.
 - **D-082** Split creates a new blank Topic and links it to the bullets or Topics at the other end of the selected lines or selected linked bullets. The user must at least give the new Topic a title.
+- **D-083** Graph lines use two styles. A solid line means Topic-to-Topic. A dashed line means Topic-to-bullet, even when the graph draws that connection as Day-to-Topic or Topic-to-Topic.
+- **D-084** When a Topic has several originating links, each graph line is styled from the far end of that line's own link. A far-end Topic makes a solid line. A far-end bullet makes a dashed line. This is the Example 1 case: one Topic can have a solid line to one Topic, a dashed line to a Day, and a dashed line to another Topic, each styled on its own.
+- **D-085** If the same two Topic bubbles have both a Topic-to-Topic link and a Topic-to-bullet link, the graph shows two lines between them: one solid and one dashed.
+- **D-086** When Topics are merged, the original Topic keeps its title. Notes from each merging Topic are appended to the end of the original Topic's notes. Each merging Topic's title becomes a bullet, and that Topic's notes become the sub-bullets under it. The note taker then edits the merged notes to clean them up, for example by removing the title bullet and de-indenting the former sub-bullets.
+- **D-087** After merge, the merging Topics disappear. In this context, disappear and delete are the same thing. The merging Topics are no longer their own Topic pages or graph bubbles. Their titles and notes remain inside the original Topic.
+- **D-088** The original Topic is the Topic that was dragged onto, or the Topic page where the multi-select was made from.
+- **D-089** Before a merging Topic is deleted, its linked bullets and linked Topics are added to the original Topic. Merge then deletes the merging Topic.
+- **D-090** When a Topic is merged, its history is copied onto the original Topic, along with a record of the merge. Topic history is kept in the background only (`D-101`).
+- **D-091** Offline edit conflicts use last write wins. The edit with the later timestamp stays. The earlier edit disappears. Delete still stays deleted across devices (`D-028`).
+- **D-092** Last write wins compares edits in server-common time. At device setup, and again on every successful sync, the device measures its clock offset against the server with a round-trip time check. Offline edits use the last measured offset.
+- **D-093** Split moves the selected links off the original Topic and onto the new Topic. The selected links do not stay on the original Topic.
+- **D-094** Split is not allowed if every link on the original Topic is selected. At least one link must remain on the original Topic.
+- **D-095** Split does not create a link between the original Topic and the new Topic. A split is meant to break a Topic into more granular Topics.
+- **D-096** A Topic can live with Topic links and no bullets. Topic links count toward the at-least-one-link rule in `D-014` and `D-094`.
+- **D-097** To create a Topic, select the bullet or Topic to link first, then create a blank Topic linked to that selection. A Topic cannot be created first and linked later. If more than one item is selected, the new Topic is linked to all of those selected items. Selecting a bullet and creating a Topic linked to it is the create path formerly called promote. There is no separate meta-Topic action.
+- **D-098** Last write wins applies to the whole bullet. If two devices change the same bullet offline, the later whole bullet wins. An earlier change to that bullet is lost, even if it changed a different part such as place or checkbox.
+- **D-099** If two offline Topic actions touch different links, both can survive. If they touch the same Topic or the same links, the later action wins.
+- **D-100** Hidden delete markers stay until every known signed-in device has synced past the delete. Whether a lost device can be removed is still open in `OPEN-05h`.
+- **D-101** Topic history is kept in the background for sync and merge. There is no Topic history screen. The user works from the current notes.
+- **D-102** Expanded graph bubbles are view only. To edit notes, use Open page.
+- **D-103** The graph shows Days that link to a Topic, plus recent Days even if they have no Topic links yet.
+- **D-104** How many recent Days appear on the graph is a setting. The starting default is 7 days.
+- **D-105** A Topic page can show the Topic's own notes and the linked bullets side by side when the window has enough space. The user can force either side by side or stacked when there is enough space. If space is limited, the page is forced to stacked: the Topic's own notes first, then the newest-first linked bullets below.
 
 ## Authentication and access
 
@@ -114,4 +137,4 @@ These remain the current technical baseline:
 - Raw WireGuard, deSEC, and Caddy for remote private access
 - Client-generated UUIDs and hub-and-spoke sync
 
-Dashed vs solid graph lines, remaining merge results, and conflict handling are not locked. See `OPEN.md`.
+Topic page layout is locked in `D-105`. Remaining `OPEN-05` gaps are still open: `OPEN-05h1` first username and password, then `OPEN-05h2` lost-device revoke. See `OPEN.md`.

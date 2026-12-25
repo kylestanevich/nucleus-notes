@@ -13,7 +13,8 @@ Open design items in `OPEN.md` should be closed before the related implementatio
 - [ ] Working documentation in `docs/working/` is the pickup source for later chats
 - [x] Close `OPEN-01` authentication
 - [x] Close `OPEN-02` remaining schema details
-- [ ] Close `OPEN-03` and `OPEN-04`
+- [x] Close `OPEN-03` and `OPEN-04`
+- [ ] Close `OPEN-05` remaining design gaps from the 2026-12-25 audit. Still open: `OPEN-05h1` first username and password, then `OPEN-05h2` lost-device revoke
 - [ ] Local development can start the server and open the app in a browser
 
 ## 2. Data model and server core
@@ -25,8 +26,9 @@ Open design items in `OPEN.md` should be closed before the related implementatio
 - [ ] Day creation using the server timezone
 - [ ] Topic title support
 - [ ] Many-to-many bullet/Topic links, including whole-subtree membership
-- [ ] Unlink support; removing a Topic's final link deletes the Topic
-- [ ] Topic history for promote, pair, link, unlink, meta-Topic, split, and merge
+- [ ] Unlink support; removing a Topic's final remaining link, bullet or Topic, deletes the Topic
+- [ ] A Topic can live with Topic links and no bullets
+- [ ] Background Topic history for create, link, unlink, split, and merge, with no history screen
 - [ ] Delete behavior as locked in `D-026` through `D-038`
 - [ ] Local API that the browser app can use during development
 
@@ -40,8 +42,11 @@ Open design items in `OPEN.md` should be closed before the related implementatio
 - [ ] Session undo/redo, including Ctrl-Z, with a reasonable step cap
 - [ ] Bullet content with text, links, and checkboxes
 - [ ] Topic pages with title, linked stream notes, and synthesis notes
+- [ ] Topic page can be side by side when space allows, with the option to force either layout; limited space forces stacked notes first, then linked bullets below
+- [ ] Merge keeps the original Topic title and appends each merging Topic as a title bullet with its notes as sub-bullets
 - [ ] Topic page bottom lists linked bullets newest first; clicking one opens its Day page
-- [ ] Create, link, and unlink Topic actions from the outliner
+- [ ] Create a Topic by selecting a bullet or Topic first, then creating a blank Topic linked to that selection
+- [ ] Link and unlink Topic actions from the outliner
 - [ ] Text-only search across bullets and Topic titles
 - [ ] Search results show surrounding bullets so nearby files can be found through neighboring notes
 - [ ] Usable layout on desktop and phone-sized screens
@@ -56,18 +61,27 @@ Open design items in `OPEN.md` should be closed before the related implementatio
 - [ ] Per-device Topic pin so that Topic's files stay offline
 - [ ] Sync between a client and the home server, including devices that were offline
 - [ ] Deletes stay deleted across devices after sync
-- [ ] Conflict handling after `OPEN-04` is decided
+- [ ] Hidden delete markers stay until every known signed-in device has synced past the delete
+- [ ] Last-write-wins conflict handling as locked in `D-091`, `D-092`, `D-098`, and `D-099`
 - [ ] Username and password login, remembered per device with no time limit, manual logout, including local development
 
 ## 5. Topic graph
 
 - [ ] Visual Topic graph of titled bubbles or rectangles, with unlabeled lines
+- [ ] Show Days that link to a Topic, plus recent Days, on the graph
+- [ ] Recent-Day graph window is a setting, default 7 days
+- [ ] Solid graph lines for Topic-to-Topic; dashed graph lines for Topic-to-bullet
+- [ ] When a Topic has several originating links, style each graph line from its own far end
+- [ ] If the same two Topic bubbles have both a Topic link and a bullet link, show one solid line and one dashed line
 - [ ] Zoom in to show a few bullets inside a Topic or Day
 - [ ] Emphasize Topics by how many other Topics they link through
 - [ ] Merge by dragging Topic bubbles, or by Merge plus multi-select on a Topic page or graph
+- [ ] Merge result as locked in `D-086` through `D-090`. Topic history stays in the background (`D-101`)
 - [ ] Split by selecting graph lines or linked bullets on a Topic page, then Split
+- [ ] Split moves selected links, requires at least one remaining link on the original Topic, and does not link the split Topics together
 - [ ] Remember graph bubble positions per device, with a reset to automatic arrangement
 - [ ] Click a bubble to expand it; Open page and Collapse bubble; multiple bubbles can be expanded
+- [ ] Expanded graph bubbles are view only; editing uses Open page
 
 ## 6. Attachments
 
