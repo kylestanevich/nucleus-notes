@@ -15,6 +15,7 @@ Open design items in `OPEN.md` should be closed before the related implementatio
 - [x] Close `OPEN-02` remaining schema details
 - [x] Close `OPEN-03` and `OPEN-04`
 - [ ] Close `OPEN-05` remaining design gaps from the 2026-12-25 audit. Still open: `OPEN-05h1` first username and password, then `OPEN-05h2` lost-device revoke
+- [ ] Close `OPEN-06` remaining offline planning. Still open: `OPEN-06a` offline and unsynced status, then `OPEN-06b` pinned Topic files when storage is exhausted
 - [ ] Local development can start the server and open the app in a browser
 
 ## 2. Data model and server core

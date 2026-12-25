@@ -672,3 +672,13 @@ Kyle asked to table the remaining design questions for a later chat. `OPEN-05h1`
 `OPEN-05g` was marked closed because `OPEN-05g1` through `OPEN-05g3` are closed. `OPEN-05h2` was written for the still-open lost-device revoke question.
 
 Next discussion: `OPEN-05h1` how the first username and password are created. After that, `OPEN-05h2` lost-device revoke.
+
+## 2026-12-25 — Planning chat focused on offline work
+
+Kyle said the project is still in planning, and that this chat should help with planning, focused on offline work. No application setup or implementation was started.
+
+Offline cache, return-to-sync, delete-stays-deleted, and last-write-wins conflict rules remain locked. `OPEN-05h1` and `OPEN-05h2` stay open and parked.
+
+Opened `OPEN-06` for remaining offline planning. The first unanswered question is `OPEN-06a`: what Nucleus shows while a device is offline or has notes waiting to sync. After that, `OPEN-06b` asks what happens to pinned Topic files when the device is out of storage.
+
+Next discussion: `OPEN-06a` offline and unsynced status.
