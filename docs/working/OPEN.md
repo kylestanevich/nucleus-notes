@@ -2,9 +2,9 @@
 
 Discuss these one at a time. Proposals are written here so they are not lost between chats.
 
-Current discussion: **OPEN-05h1 First username and password**
+Current discussion: **OPEN-06a Offline and unsynced status**
 
-Discussion was paused on 2026-12-25 before Kyle answered `OPEN-05h1`. Resume there. After that, ask `OPEN-05h2` lost-device revoke.
+Kyle asked on 2026-12-25 to keep this chat on planning, focused on offline work. `OPEN-05h1` and `OPEN-05h2` stay open and parked. After `OPEN-06a`, ask `OPEN-06b` pinned Topic files when storage is exhausted.
 
 ---
 
@@ -805,5 +805,82 @@ These are not forgotten. They were parked:
 - 3D mesh and CAD viewing later (`WORK.md`)
 - Public user documentation later (`D-002`)
 - Backup and disk strategy out of scope (`D-009`)
+
+---
+
+## OPEN-06 Remaining offline planning
+
+**Status:** Open  
+**Why it matters:** Offline cache, return-to-sync, delete-stays-deleted, and conflict rules are already locked. A few user-facing offline questions were never asked. Discuss these one at a time. Do not reopen `D-047` through `D-063`, `D-091`, `D-092`, or `D-098` through `D-100` unless Kyle asks.
+
+Already locked for offline use:
+
+- A device is offline for Nucleus when the home server is unreachable. Public internet without home Wi-Fi or WireGuard counts as offline.
+- All text notes stay available and searchable offline (`D-047`).
+- New offline writing, including new file bullets, stays on the device until sync (`D-048`).
+- A returning device must sync (`D-027`). Delete stays deleted (`D-028`).
+- Recent large files, Topic pins, thumbnails, storage limits, and offline Markdown export are locked in `D-049` through `D-063`.
+- Offline conflicts use last write wins in server-common time (`D-091`, `D-092`, `D-098`, `D-099`).
+- Hidden delete markers stay until every known signed-in device has synced past the delete (`D-100`).
+
+### OPEN-06a What Nucleus shows while offline or waiting to sync
+
+**Status:** Open  
+The original concept says sync happens quietly in the background, with no manual sync button needed. It does not say whether the user sees that the device is offline, or that some notes and files are still waiting to reach the server.
+
+#### Proposal A — No offline or sync indicator
+
+**How it works for the user:** The notes look the same online and offline. Sync happens in the background when the server is reachable. There is no Offline label and no waiting-to-sync label.
+
+**Good for:** Quiet daily use. Matches "no manual sync button needed."
+
+**Weak for:** After a walk or a long offline stretch, the user cannot tell whether the phone still holds notes the laptop has not received.
+
+#### Proposal B — A small status only
+
+**How it works for the user:** A small status shows Offline when the server is unreachable, and Waiting to sync when local notes or files have not reached the server yet. There is still no manual sync button. Sync stays automatic.
+
+**Good for:** The user can see whether this device is caught up, without adding a sync chore.
+
+**Weak for:** One more piece of chrome on a notes app that otherwise stays out of the way.
+
+#### Proposal C — Status plus Sync now
+
+**How it works for the user:** Same status as Proposal B, plus a Sync now action the user can tap when they want to force a sync.
+
+**Good for:** Useful if automatic sync ever feels stuck.
+
+**Weak for:** Adds a manual step the original concept tried to avoid.
+
+**Decision:** pending
+
+### OPEN-06b Pinned Topic files when the device is out of storage
+
+**Status:** Open  
+`D-060` says that if the device is low on storage, warn first, then drop the oldest unpinned files so note-taking and sync keep working. Pinned Topic files stay unless a later decision says otherwise. This question is that later decision.
+
+#### Proposal A — Pinned files always stay
+
+**How it works for the user:** A pinned Topic's files remain even if the device is out of space. New capture can fail until the user unpins a Topic, raises a limit, or frees space outside Nucleus.
+
+**Good for:** A pin means those files stay, with no surprise eviction.
+
+**Weak for:** A large pinned Topic can fill the phone and block new notes or photos.
+
+#### Proposal B — Warn, then keep pins; block only new large files
+
+**How it works for the user:** Nucleus warns that pinned files are using the space. Text notes and small files still work. New large files wait until space is freed.
+
+**Good for:** Writing stays possible. Pins still mean those files stay.
+
+**Weak for:** Photo capture can fail while a pin is holding old large files.
+
+#### Proposal C — If still out of space after the warning, drop oldest pinned files too
+
+**How it works for the user:** After the `D-060` warning, if space is still needed, Nucleus drops oldest unpinned files first, then oldest pinned files, so the app keeps working. The Topic stays pinned; only the local copies of those files go away.
+
+**Good for:** Note-taking and sync keep working even with large pins.
+
+**Weak for:** A pin is no longer a hard promise that those files stay on this device.
 
 **Decision:** pending

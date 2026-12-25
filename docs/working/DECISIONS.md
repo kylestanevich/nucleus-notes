@@ -137,4 +137,4 @@ These remain the current technical baseline:
 - Raw WireGuard, deSEC, and Caddy for remote private access
 - Client-generated UUIDs and hub-and-spoke sync
 
-Topic page layout is locked in `D-105`. Remaining `OPEN-05` gaps are still open: `OPEN-05h1` first username and password, then `OPEN-05h2` lost-device revoke. See `OPEN.md`.
+Topic page layout is locked in `D-105`. Remaining `OPEN-05` gaps are still open: `OPEN-05h1` first username and password, then `OPEN-05h2` lost-device revoke. Offline planning still open: `OPEN-06a` offline and unsynced status, then `OPEN-06b` pinned Topic files when storage is exhausted. See `OPEN.md`.
