@@ -2,7 +2,7 @@
 
 Discuss these one at a time. Proposals are written here so they are not lost between chats.
 
-Current discussion: **none**. `OPEN-05h2`, `OPEN-05i`, `OPEN-05j`, `OPEN-05k`, `OPEN-05l`, `OPEN-05m`, `OPEN-05n`, `OPEN-05o`, `OPEN-05p`, `OPEN-05q`, `OPEN-05r`, and `OPEN-05s` are closed. Remaining complete-design Proposals are not locked. Merge keeping one copy of a duplicate link is an obvious item awaiting bulk review, not a locked decision. The new-device download reading was logged as obvious and locked in `D-125`. Same-date Day reconcile is locked in `D-126`. The NTP four-timestamp clock offset is locked in `D-127`. Timestamp ties and cycle re-anchor stay unlocked. `OPEN-06a` offline and unsynced status, then `OPEN-06b` pinned Topic files when storage is exhausted, remain unanswered.
+Current discussion: **OPEN-07a Timestamp ties**. `OPEN-05` is closed. Locked review decisions run through `D-127`. Remaining complete-design Proposals are written in `OPEN-07` and are not locked. After those, `OPEN-06a` offline and unsynced status, then `OPEN-06b` pinned Topic files when storage is exhausted, remain unanswered.
 
 ---
 
@@ -928,7 +928,7 @@ Already locked for offline use:
 ### OPEN-06a What Nucleus shows while offline or waiting to sync
 
 **Status:** Open  
-The original concept says sync happens quietly in the background, with no manual sync button needed. It does not say whether the user sees that the device is offline, or that some notes and files are still waiting to reach the server.
+The original concept says sync happens quietly in the background, with no manual sync button needed. It does not say whether the user sees that the device is offline, or that some notes and files are still waiting to reach the server. The complete-design Proposal shows a simple sync state: offline, syncing, synced, or error, with no required manual sync button. That Proposal is not locked. See also `OPEN-07`.
 
 #### Proposal A — No offline or sync indicator
 
@@ -984,5 +984,133 @@ The original concept says sync happens quietly in the background, with no manual
 **Good for:** Note-taking and sync keep working even with large pins.
 
 **Weak for:** A pin is no longer a hard promise that those files stay on this device.
+
+**Decision:** pending
+
+---
+
+## OPEN-07 Remaining complete-design Proposals
+
+**Status:** Open  
+**Why it matters:** The complete-design review locked `D-106` through `D-127`. The remaining filled rules were never copied into this file, so a later chat could not see the unanswered questions in one place. These Proposals are not locked. Discuss them one at a time. Do not treat a Proposal as a decision unless Kyle accepts it.
+
+Already locked from that review: first account and other users (`D-106` through `D-109`), lost-device revoke and password-change sign-out (`D-110`, `D-111`), last write wins by change time (`D-112`, `D-113`), per-bullet-link graph lines (`D-114`), Topic notes and Topic-page links (`D-115` through `D-119`), title on create (`D-120`), undo after sync (`D-121`), home-LAN HTTPS (`D-122`), server Day including travel (`D-123`), split moves links only (`D-124`), new-device download (`D-125`), same-date Day merge (`D-126`), and the NTP four-timestamp clock offset (`D-127`).
+
+### OPEN-07a Timestamp ties
+
+**Status:** Open  
+Last write wins compares server-common timestamps (`D-092`, `D-127`). The remaining question is what happens when two changes have the same server-common time.
+
+#### Proposal A — Higher device id, then higher mutation id
+
+**How it works for the user:** If two changes have the same time, Nucleus still picks one winner so every device ends with the same notes. The higher device id wins. If those also match, the higher mutation id wins.
+
+**Decision:** pending
+
+### OPEN-07b Cycle re-anchor
+
+**Status:** Open  
+Whole-bullet last write wins can leave a bullet whose winning parent would nest it inside itself. The original implementation spec re-anchors the later-timestamped node to its last valid Day or Topic root. That rule is not locked.
+
+#### Proposal A — Keep the winning bullet and re-anchor it
+
+**How it works for the user:** If the winning move would create a loop, the bullet keeps its other winning fields and returns to its last valid Day or Topic. The notes stay reachable.
+
+**Decision:** pending
+
+### OPEN-07c Duplicate links and self-links
+
+**Status:** Open  
+Kyle noted that merge keeps one copy of a duplicate link, and asked that obvious items be logged for bulk review. This is not locked.
+
+#### Proposal A — Keep one link and drop self-links
+
+**How it works for the user:** A Topic cannot link to itself. The same source and target keep only one active link. A second identical link is ignored. If the original Topic already has the same source-and-target link, keep one link and do not create a duplicate. Drop any link that would become a self-link after the merge. Links from or to the merging Topic are retargeted to the original Topic, then the merging Topic is deleted.
+
+**Decision:** pending
+
+### OPEN-07d Dropped Topic action after sync
+
+**Status:** Open  
+`D-099` drops the earlier Topic action when two offline Topic changes collide. The remaining question is what the losing device does after it pulls the server result.
+
+#### Proposal A — Replace the local Topic graph for the touched items
+
+**How it works for the user:** After sync, the losing device shows the server result for those Topics and links. Session undo on that device cannot restore the dropped action after the pull.
+
+**Decision:** pending
+
+### OPEN-07e Topic page width, newest-first sort, and Topic-owned bullets
+
+**Status:** Open  
+`D-105` locks side by side when there is enough space, and stacked when space is limited. `D-075` opens the Day page for a linked Day bullet. Remaining filled rules:
+
+- Side by side is allowed when the Topic page content width is at least 900 CSS pixels. Below that, force stacked.
+- Each linked bullet tree is ordered by the newest created time among the linked root and its included sub-bullets. Ties break by UUID.
+- If a linked bullet lives in another Topic's own notes, open that Topic page and scroll to the bullet.
+
+**Decision:** pending
+
+### OPEN-07f Search surroundings and Markdown export shape
+
+**Status:** Open  
+`D-043` says search results show surrounding bullets. `D-046` says a Day or highlighted section can export as Markdown. Remaining filled rules:
+
+- Index text-bullet extracts, Topic titles, and Topic own-note extracts. Do not index file bytes.
+- Search surroundings of two bullets. `D-043` already says results show surrounding bullets; the remaining filled count is two.
+- Online export can download a zip of the Markdown plus the referenced asset files. Offline export includes only files present on the device (`D-062`).
+
+**Decision:** pending
+
+### OPEN-07g Pin coverage, eviction order, and assets folder
+
+**Status:** Open  
+Topic pins, cache limits, and the assets folder are locked in `D-040` and `D-049` through `D-063`. Remaining filled rules:
+
+- The assets folder is `DATA_DIR/media/<sha256>`. Thumbnails live beside originals, also by hash.
+- Pinning a Topic keeps files on that Topic's own file bullets, and files on linked bullets and the sub-bullets included by `D-015`.
+- Last-view time is stored per device and is not synced.
+- Oldest unpinned files drop first, by last add-or-view time. Text is never dropped. Pinned Topic files stay under `D-060` unless `OPEN-06b` later changes that.
+- File metadata syncs with text, so a bullet can show a placeholder or fetch on open.
+
+**Decision:** pending
+
+### OPEN-07h Session, password hash, device names, and settings
+
+**Status:** Open  
+Login, remembered devices, revoke, and remote password change are locked. Remaining filled rules:
+
+- Store a password hash with Argon2id or bcrypt. Never store the plaintext password.
+- Successful login creates a device record and a long-lived session token. Prefer an HttpOnly Secure cookie. No expiry. Manual logout revokes that device's token and removes it from the known signed-in set.
+- Device display name defaults from the browser user agent. The user can rename it in settings.
+- Changing the password requires the current password.
+- Settings shows device display name, last seen, and last sync, and can revoke another device (`D-110`).
+
+**Decision:** pending
+
+### OPEN-07i Confirm merge, Topic delete, and last-link unlink
+
+**Status:** Open  
+Merge, Topic delete, and last-link unlink are locked as actions. The remaining question is whether Nucleus asks before those destructive steps.
+
+#### Proposal A — Confirm those three actions
+
+**How it works for the user:** Confirm merge, because merging deletes the dragged or selected Topics (`D-087`). Confirm explicit Topic delete and last-link unlink.
+
+**Decision:** pending
+
+### OPEN-07j Remaining filled mechanics
+
+**Status:** Open  
+These complete-design Proposals are also unlocked:
+
+- Server timezone delivery: the server sends its IANA timezone name and current server time at setup and on every successful sync.
+- Certificate and hostname-resolution mechanics for home-LAN HTTPS: run Caddy on the LAN interface and the WireGuard interface; use the deSEC DNS-01 certificate for the Nucleus hostname; at home, resolve that hostname to the LAN address by split DNS or a hosts entry; remotely, use WireGuard, then the same HTTPS hostname; local HTTPS on the development PC may use Caddy `tls internal` or mkcert, and trust the local CA once on each test device. The client treats the server as reachable only if the Nucleus HTTPS origin answers. These mechanics stay unlocked after `D-122`.
+- Opening a date, or writing the first bullet for that date, creates the Day if it does not exist.
+- After login, open today's Day in the server timezone. Day pages have previous day, next day, and a date jump.
+- A Topic page title is editable. An empty title is rejected; the previous title stays.
+- A Topic-to-Topic link is directed. Each Topic page shows the other Topic and whether this Topic is the source or the target.
+- `[[` or `/link` opens local Topic search so the user can link the current selection, or start select-then-create.
+- Media sync sends text and metadata first, then small files, then recent large files.
 
 **Decision:** pending

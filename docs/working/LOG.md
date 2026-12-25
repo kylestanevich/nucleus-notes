@@ -870,3 +870,11 @@ Kyle asked to clean up the branches and put the design notes on `main`. Early in
 The complete-design review decisions through `D-127` are the current locked set. `OPEN-05` stays closed. The earlier offline-planning notes remain as history: `OPEN-06a` and `OPEN-06b` were opened and never answered. Stale pickup that still parked `OPEN-05h1` and `OPEN-05h2` is replaced.
 
 Next discussion: remaining complete-design Proposals, starting with timestamp ties and cycle re-anchor. After that, `OPEN-06a` and `OPEN-06b` are still unanswered. Merge keeping one copy of a duplicate link awaits bulk review. Application code still waits until Kyle says the current design footing is enough.
+
+## 2026-12-25 — Remaining proposals written into OPEN.md
+
+Kyle asked to resolve the branch conflicts and keep answered and open questions in one place. `cursor/design-review-clock-offset-e2ad` is already merged into `main`. Locked review decisions through `D-127` stay locked.
+
+The remaining complete-design Proposals were named in the working docs, but their question text lived only in the nn complete-design notes. Those unanswered items are now written in `OPEN-07`. None of them are locked. `OPEN-06a` and `OPEN-06b` stay unanswered.
+
+Next discussion: `OPEN-07a` timestamp ties. Application code still waits until Kyle says the current design footing is enough.
